@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: romantic-mccarthy-bba4fb4eef-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: romantic-mccarthy-bba4fb4eef
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

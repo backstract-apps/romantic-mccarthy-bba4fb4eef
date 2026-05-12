@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: romantic-mccarthy-bba4fb4eef-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-63de8a-coll-408b83b1e4434d2c9b73a9321bb4eebd/ # e.g. /infallible-naveen-... romantic-mccarthy-bba4fb4eef/
+  scaleTargetRef:
+    name: romantic-mccarthy-bba4fb4eef-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: romantic-mccarthy-bba4fb4eef-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
